@@ -1,0 +1,33 @@
+propose:
+  description: >
+    Propose arguments for the debate on {motion}
+    Come up with a clear and concise set of arguments.
+    Be very convincing and make sure to cover all relevant aspects of the motion.
+  expected_output: >
+    Your clear and concise set of arguments for the debate on {motion}.
+  agent: debater
+  output_file: output/propose.md
+
+oppose:
+  description: >
+    Oppose the arguments presented for the debate on {motion}
+    Come up with a clear and concise set of counterarguments.
+    Be very convincing and make sure to address all relevant aspects of the motion.
+  expected_output: >
+    Your clear and concise set of counterarguments for the debate on {motion}.
+  agent: debater
+  output_file: output/oppose.md
+
+<<<<<<< HEAD:3_crew/debate/src/debate/config/tasks.yaml
+decide_winner:
+=======
+decide:
+>>>>>>> upstream/main:3_crewai/community_contributions/SX_wk3_solution/sx_debate/src/sx_debate/config/tasks.yaml
+  description: >
+    Decide the winner of the debate on {motion}
+    Evaluate the arguments and counterarguments presented by both sides.
+    Be fair and impartial in your judgment, considering the strength of the arguments and the effectiveness of the rebuttals.
+  expected_output: >
+    Your decision on who won the debate on {motion}, along with a brief explanation of your reasoning.
+  agent: judge
+  output_file: output/decide.md

@@ -1,0 +1,42 @@
+research_task:
+  description: >
+<<<<<<< HEAD:3_crew/financial_researcher/src/financial_researcher/config/tasks.yaml
+    Conduct through research on financial trends, news, and developments related to {company}. Focus on:
+    1. Current market trends and how they impact {company}
+    2. Recent news and developments about {company}
+    3. Historical performance and financial indicators of {company}
+    4. Competitor analysis and how {company} compares
+    5. Potential risks and opportunities for {company}
+    6. Expert opinions and forecasts about {company}    
+  reseach_task:
+=======
+    Conduct thorough and up-to-date research on company {company}. Focus on:
+    1. Current company status and health
+    2. Historical company performance
+    3. Major challenges and opportunities
+    4. Recent news and events
+    5. Future outlook and potential developments
+    IMPORTANT: your information MUST be up to date and relevant to now, {current_date}.
+    Make sure to organize your findings in a structured format with clear sections.
+>>>>>>> upstream/main:3_crewai/reference/financial_researcher/src/financial_researcher/config/tasks.yaml
+  expected_output: >
+    A comprehensive research report with detailed insights on the above topics. Include relevant data, charts, and expert opinions to support the analysis.
+  agent: researcher
+
+analysis_task:
+  description: >
+    Analyze the research findings and create a comprehensive report on {company}. The report should include:
+    1. An executive summary of the key findings
+    2. A detailed analysis of the current market trends and their impact on {company}
+    3. A summary of recent news and developments about {company}
+    4. An evaluation of the historical performance and financial indicators of {company}
+    5. A competitor analysis comparing {company} to its main competitors
+    6. An assessment of potential risks and opportunities for {company}
+    7. Expert opinions and forecasts about {company}
+  expected_output: >
+    A fully fledged report with the main topics, each with a full section of information.
+    Formatted as markdown without '```'
+  agent: analyst
+  context:
+    - research_task
+  output_file: research_report.md

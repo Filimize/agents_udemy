@@ -1,0 +1,47 @@
+design_task:
+  description: >
+    Take a high level requirement and break it down into specific tasks for the backend engineer, frontend engineer, and test engineer. Ensure that the tasks are clear, actionable, and aligned with the overall project goals.
+    Here is the requirement {requirement} that you need to fulfill. You should create specific tasks for each role that will contribute to fulfilling this requirement, and ensure that the tasks are well-defined and actionable for the respective engineers.
+  expected_output: >
+    A detailed breakdown of tasks for the backend engineer, frontend engineer, and test engineer that are specific to fulfilling the given requirement. Each task should be clear, actionable, and aligned with the overall project goals, providing a roadmap for the engineers to follow in order to successfully implement the required functionality.
+  agent: engineering_lead
+  output_file: output/{module_name}_design.md
+
+code_task:
+  description: >
+    Implement the required functionality based on the tasks defined by the engineering lead. Write clean, efficient, and maintainable code for both the backend and frontend components, ensuring that they work together seamlessly to fulfill the given requirement.
+    Here is the requirement {requirement} that you need to fulfill. You should follow the design instructions provided by the engineering lead and implement the required functionality in a module named {module_name}. Ensure that the backend code is well-structured and efficient, and that the frontend code provides a user-friendly interface for interacting with the backend functionality.
+  expected_output: >
+    A python module that implements the design and achieves the required functionality as specified by the engineering lead.
+    IMPORTANT: Output ONLY the code, without any explanations or comments. The code should be well-structured, efficient, and maintainable, and should meet the requirements specified by the engineering lead.
+    The output should be valid python code that can be directly saved to a file and executed without any modifications.
+  agent: backend_engineer
+  context: 
+    - design_task
+  output_file: output/{module_name}.py
+
+frontend_task:
+  description: >
+    Implement thefrontend Gradio interface in a module app.py that demonstrates the given backeend class in {module_name}.
+    Assume there is only 1 user, and keep it the UI clean and simple, with only the necessary input and output components to demonstrate the functionality of the backend class.
+  expected_output: >
+    A python module that implements a Gradio interface for interacting with the backend functionality as specified by the engineering lead.
+    IMPORTANT: Output ONLY the code, without any explanations or comments. The code should be well-structured, efficient, and maintainable, and should meet the requirements specified by the engineering lead.
+    The output should be valid python code that can be directly saved to a file and executed without any modifications.
+  agent: frontend_engineer
+  context: 
+    - code_task
+  output_file: output/app.py
+
+test_task:
+  description: >
+    Implement a test suite in a module test_{module_name}.py that validates the functionality of the backend code for the given module: {module_name}.
+    Design and implement test cases to cover various scenarios, including edge cases, to ensure the robustness and reliability of the backend implementation.
+  expected_output: >
+    A python module that implements a test suite for validating the functionality of the backend code for the module {module_name}.
+    IMPORTANT: Output ONLY the code, without any explanations or comments. The code should be well-structured, efficient, and maintainable, and should meet the requirements specified by the engineering lead.
+    The output should be valid python code that can be directly saved to a file and executed without any modifications.
+  agent: test_engineer
+  context: 
+    - code_task
+  output_file: output/test_{module_name}.py

@@ -1,0 +1,92 @@
+find_trending_companies:
+  description: >
+    Find the top 2-3 trending companies in the {sector} sector.
+
+    Use financial news, social media trends, and stock market data.
+
+    Return ONLY valid JSON.
+
+    Do not include markdown.
+    Do not include explanations outside JSON.
+
+    Required JSON schema:
+
+    {
+      "companies": [
+        {
+          "name": "string",
+          "ticker": "string",
+          "reason": "string"
+        }
+      ]
+    }
+
+  expected_output: >
+    Valid JSON matching the schema exactly.
+
+  agent: trending_company_finder
+
+  output_file: output/trending_companies.json
+
+
+research_trending_companies:
+  description: >
+    Analyze the financial health of the companies provided in the context.
+
+    Include:
+    - market position
+    - future outlook
+    - investment potential
+
+    Return ONLY valid JSON.
+
+    DO NOT include:
+    - companies
+    - ticker
+    - markdown
+    - explanations outside JSON
+
+    Required JSON schema:
+
+    {
+      "research": [
+        {
+          "name": "string",
+          "market_position": "string",
+          "future_outlook": "string",
+          "investment_potential": "string"
+        }
+      ]
+    }
+
+  expected_output: >
+    Valid JSON matching the schema exactly.
+
+  agent: financial_researcher
+
+  context:
+    - find_trending_companies
+
+  output_file: output/financial_analysis.json
+
+
+pick_best_company:
+  description: >
+    Analyze the financial research and recommend 1-2 stocks to invest in.
+
+    Include:
+    - recommendation
+    - rationale
+    - risks
+
+    Use markdown formatting.
+
+  expected_output: >
+    A markdown report containing the best investment choices.
+
+  agent: stock_picker
+
+  context:
+    - research_trending_companies
+
+  output_file: output/decision.md

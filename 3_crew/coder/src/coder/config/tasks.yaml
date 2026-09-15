@@ -1,0 +1,7 @@
+coding_task:
+  description: >
+    Write a python code to achieve the following assignment: {assignment}
+  expected_output: >
+    A text file that includes the implemented solution code, along with any necessary documentation or comments and output.
+  agent: coder
+  output_file: output/code_and_output.txt

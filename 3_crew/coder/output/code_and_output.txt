@@ -1,0 +1,35 @@
+Sure, here's the complete Python code to create a normal distribution graph using the standard deviation of 1 and mean of 0:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+def plot_normal_distribution():
+    # Generate data points for x from -5 to +5 with step size 0.1
+    xs = np.linspace(-5, 5, 100)
+
+    # Calculate the probability density function (PDF) using the normal distribution formula
+    # PDF = 1/(sqrt(2*pi*sigma^2)) * exp(-(x-mu)^2 / (2*sigma^2))
+    # sigma = 1, mu = 0
+    
+    pdf = (np.exp(-xs**2 / 2) / (np.sqrt(2 * np.pi * 1**2))) * 4  # we multiply by 4 since the range is from -5 to +5
+
+    plt.plot(xs, pdf)
+    plt.title('Normal Distribution with Mean 0 and Standard Deviation 1')
+    plt.xlabel('x')
+    plt.ylabel('Probability Density')
+    plt.grid(True)
+
+    plt.show()
+
+plot_normal_distribution()
+```
+
+Explanation:
+
+* We used `numpy` to generate data points for `xs`. These are x-coordinates of the normal distribution graph.
+* We used a normal distribution formula with mean (`mu`) at 0 and standard deviation (`sigma`) at 1. This is equivalent to plotting a bell curve, which is what we want to achieve by creating a normal distribution graph.
+* The data points for `pdf` represent the probability density function (PDF) of the normal distribution. We used a scaled version of the normalized Gaussian (which integrates to 1) multiplied by 4 since our desired range is from -5 to +5.
+* Finally, we used `matplotlib` to plot the PDF over the x-axis. The title, labels, and grid have been added to enhance the visual presentation.
+
+This code generates a normal distribution graph with a standard deviation of 1 and mean of 0, as specified in the problem statement.
